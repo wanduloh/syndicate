@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pendaftaran</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f6fa; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);}
+    h2 { text-align: center; color: #2d3436; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 6px; border: 1px solid #ccc; border-radius: 6px; }
+    button { margin-top: 16px; padding: 12px; width: 100%; background: #0984e3; color: white; font-size: 16px; border: none; border-radius: 6px; cursor: pointer;}
+    button:hover { background: #74b9ff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Formulir Pendaftaran</h2>
+    <form id="registrationForm">
+      <label>Nama Lengkap:</label>
+      <input type="text" name="nama" required>
+
+      <label>Tempat, Tanggal Lahir:</label>
+      <input type="text" name="ttl" required>
+
+      <label>Jenis Kelamin:</label>
+      <select name="jk" required>
+        <option value="">--Pilih--</option>
+        <option value="Laki-laki">Laki-laki</option>
+        <option value="Perempuan">Perempuan</option>
+      </select>
+
+      <label>Alamat:</label>
+      <textarea name="alamat" rows="3" required></textarea>
+
+      <label>No. HP / WA:</label>
+      <input type="tel" name="hp" required>
+
+      <label>Email:</label>
+      <input type="email" name="email">
+
+      <label>Pendidikan Terakhir:</label>
+      <input type="text" name="pendidikan">
+
+      <label>Pekerjaan:</label>
+      <input type="text" name="pekerjaan">
+
+      <button type="submit">Daftar</button>
+    </form>
+    <p id="status"></p>
+  </div>
+
+  <script>
+    const scriptURL = "YOUR_GOOGLE_APPS_SCRIPT_URL"; // Ganti dengan link Apps Script
+    const form = document.getElementById('registrationForm');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+        .then(response => {
+          status.innerHTML = "✅ Pendaftaran berhasil dikirim!";
+          form.reset();
+        })
+        .catch(error => {
+          status.innerHTML = "❌ Terjadi kesalahan. Coba lagi.";
+        });
+    });
+  </script>
+</body>
+</html>
